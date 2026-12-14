@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="15"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="client.RegisterController"
+      style="-fx-background-color: #2c3e50;">
+
+    <padding>
+        <Insets top="30" right="40" bottom="30" left="40"/>
+    </padding>
+
+    <Label text="Регистрация" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="10" style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20;">
+
+        <!-- Логин -->
+        <TextField fx:id="usernameField" promptText="Логин" prefWidth="300"/>
+
+        <!-- Пароль -->
+        <PasswordField fx:id="passwordField" promptText="Пароль" prefWidth="300"/>
+
+        <!-- Email -->
+        <TextField fx:id="emailField" promptText="Email" prefWidth="300"/>
+
+        <!-- ТЕЛЕФОН - ЭТО ПОЛЕ ВАЖНО! -->
+        <TextField fx:id="phoneField" promptText="Телефон (необязательно)" prefWidth="300"/>
+
+        <!-- Кнопки -->
+        <Button text="Зарегистрироваться" onAction="#handleRegister"
+                style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"
+                prefWidth="300"/>
+
+        <Button text="Назад к входу" onAction="#goToLogin"
+                style="-fx-background-color: transparent; -fx-text-fill: #3498db;"
+                prefWidth="300"/>
+
+        <!-- Сообщения об ошибках -->
+        <Label fx:id="errorLabel" text="" textFill="red" wrapText="true"/>
+
+    </VBox>
+
+</VBox>

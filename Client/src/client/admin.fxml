@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="0" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="client.AdminController"
+      style="-fx-background-color: #2c3e50;">
+
+
+    <VBox style="-fx-background-color: #1a252f; -fx-padding: 15 20;">
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <Label text=" КИНОТЕАТР - ПАНЕЛЬ АДМИНИСТРАТОРА"
+                   style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Выход" onAction="#handleExit"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 5 15;"/>
+        </HBox>
+    </VBox>
+
+
+    <TabPane VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-tab-min-height: 40px;">
+
+
+        <Tab text=" Пользователи" closable="false">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Управление пользователями" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Separator/>
+
+                <TableView fx:id="usersTable" VBox.vgrow="ALWAYS" prefHeight="400">
+                    <columns>
+                        <TableColumn text="ID" prefWidth="50" fx:id="idColumn"/>
+                        <TableColumn text="Логин" prefWidth="150" fx:id="usernameColumn"/>
+                        <TableColumn text="Email" prefWidth="200" fx:id="emailColumn"/>
+                        <TableColumn text="Телефон" prefWidth="150" fx:id="phoneColumn"/>
+                        <TableColumn text="Роль" prefWidth="100" fx:id="roleColumn"/>
+                        <TableColumn text="Статус" prefWidth="80" fx:id="statusColumn"/>
+                    </columns>
+                </TableView>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Label text="Назначить роль:"/>
+                    <ComboBox fx:id="roleComboBox" prefWidth="120"/>
+                    <Button text=" Блокировать/Разблокировать" onAction="#toggleBlockUser"
+                            style="-fx-background-color: #e67e22; -fx-text-fill: white;"/>
+                    <Button text="Применить" onAction="#assignRole"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                    <Button text="Обновить" onAction="#loadUsers"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5;"/>
+
+                </HBox>
+
+                <Label fx:id="userStatusLabel" text="Готов" style="-fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </Tab>
+
+
+        <Tab text=" Залы" closable="false">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Управление кинозалами" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Separator/>
+
+                <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+                    <VBox spacing="10" HBox.hgrow="ALWAYS" prefWidth="300">
+                        <Label text="Список залов" style="-fx-font-weight: bold;"/>
+                        <ListView fx:id="hallsListView" prefHeight="300" VBox.vgrow="ALWAYS"/>
+                        <Button text="Заблокировать/Разблокировать" onAction="#toggleHallBlock"
+                                style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                    </VBox>
+
+
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Добавить новый зал" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="hallNameField" promptText="Название зала (например, Зал 1)"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="hallRowsField" promptText="Количество рядов" prefWidth="150"/>
+                            <TextField fx:id="hallSeatsField" promptText="Мест в ряду" prefWidth="150"/>
+                        </HBox>
+                        <ComboBox fx:id="hallTypeComboBox" promptText="Тип зала"/>
+                        <CheckBox fx:id="hallBlockedCheckBox" text="Зал заблокирован"/>
+                        <Button text=" Добавить зал" onAction="#addHall"
+                                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                    </VBox>
+                </HBox>
+
+                <Label fx:id="hallStatusLabel" text="Готов" style="-fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </Tab>
+
+
+        <Tab text=" Цены" closable="false">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Управление ценами на билеты" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Separator/>
+
+                <HBox spacing="20" alignment="CENTER">
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Фильм:" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="filmForPriceComboBox" prefWidth="250"/>
+                    </VBox>
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Базовая цена:" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="basePriceField" promptText="BYN"/>
+                    </VBox>
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="VIP цена:" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="vipPriceField" promptText="BYN"/>
+                    </VBox>
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Скидка (%):" style="-fx-font-weight: bold;"/>
+                        <TextField fx:id="discountField" promptText="0"/>
+                    </VBox>
+                </HBox>
+
+                <Button text=" Сохранить цены" onAction="#updatePrice" prefWidth="200"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5;"/>
+
+                <Label fx:id="priceStatusLabel" text="Готов" style="-fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </Tab>
+
+
+
+        <Tab text=" Статистика" closable="false">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Статистика продаж и рейтинг фильмов" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Separator/>
+
+                <TextArea fx:id="statsArea" editable="false" VBox.vgrow="ALWAYS" prefHeight="500"
+                          style="-fx-font-family: 'Courier New', monospace; -fx-font-size: 13px;"/>
+
+                <Button text="Обновить статистику" onAction="#loadStats" prefWidth="200"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10;"/>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+
+</VBox>

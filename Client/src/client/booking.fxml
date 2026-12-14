@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox alignment="CENTER" spacing="20"
+      xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="client.BookingController"
+      style="-fx-background-color: #2c3e50;">
+
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text=" ПОДТВЕРЖДЕНИЕ БРОНИРОВАНИЯ"
+           style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+    <VBox spacing="15" style="-fx-background-color: white; -fx-background-radius: 15; -fx-padding: 25;" prefWidth="450">
+
+        <HBox spacing="10">
+            <Label text="Фильм:" style="-fx-font-weight: bold; -fx-min-width: 100;"/>
+            <Label fx:id="filmLabel" style="-fx-text-fill: #2c3e50;"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Label text="Дата и время:" style="-fx-font-weight: bold; -fx-min-width: 100;"/>
+            <Label fx:id="sessionLabel" style="-fx-text-fill: #2c3e50;"/>
+        </HBox>
+
+        <HBox spacing="10">
+            <Label text="Места:" style="-fx-font-weight: bold; -fx-min-width: 100;"/>
+            <Label fx:id="seatsLabel" style="-fx-text-fill: #2c3e50;"/>
+        </HBox>
+
+        <Separator/>
+
+        <HBox spacing="10">
+            <Label text="Итого к оплате:" style="-fx-font-weight: bold; -fx-font-size: 16px; -fx-min-width: 150;"/>
+            <Label fx:id="totalPriceLabel" style="-fx-text-fill: #e67e22; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button text=" Подтвердить" onAction="#confirmBooking"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20;"/>
+            <Button text=" Отмена" onAction="#cancelBooking"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5; -fx-padding: 10 20;"/>
+        </HBox>
+
+        <Label fx:id="statusLabel" text="" style="-fx-font-size: 12px;" alignment="CENTER"/>
+
+    </VBox>
+
+</VBox>

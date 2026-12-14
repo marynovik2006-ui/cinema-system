@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="0" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="client.CatalogController"
+      style="-fx-background-color: #2c3e50;">
+
+
+    <VBox style="-fx-background-color: #1a252f; -fx-padding: 15 20;">
+        <HBox alignment="CENTER_LEFT" spacing="20">
+            <Label text=" КИНОТЕАТР - ЛИЧНЫЙ КАБИНЕТ"
+                   style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18px;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="userNameLabel" style="-fx-text-fill: #bdc3c7;"/>
+            <Button text="Выйти" onAction="#handleExit"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 5 15;"/>
+        </HBox>
+    </VBox>
+
+
+    <TabPane VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-tab-min-height: 35px;">
+
+
+        <Tab text="Афиша" closable="false">
+            <HBox spacing="20" VBox.vgrow="ALWAYS" style="-fx-padding: 20; -fx-background-color: #ecf0f1;">
+
+
+                <VBox spacing="10" prefWidth="350" HBox.hgrow="NEVER">
+                    <Label text=" Сейчас в прокате"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Separator/>
+                    <ListView fx:id="filmsListView"
+                              style="-fx-background-radius: 8; -fx-border-color: #bdc3c7; -fx-border-radius: 8;"
+                              VBox.vgrow="ALWAYS"/>
+                    <Label fx:id="statusLabel" text="Готов" style="-fx-text-fill: #7f8c8d;"/>
+                </VBox>
+
+
+                <VBox spacing="10" HBox.hgrow="ALWAYS">
+                    <Label text=" Информация о фильме"
+                           style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                    <Separator/>
+                    <TextArea fx:id="filmDetailsArea"
+                              style="-fx-background-radius: 8; -fx-border-color: #bdc3c7; -fx-border-radius: 8; -fx-font-size: 14px;"
+                              editable="false" wrapText="true" prefHeight="180"/>
+
+
+                    <VBox spacing="5">
+                        <Label text="Выберите сеанс:" style="-fx-font-weight: bold;"/>
+                        <ComboBox fx:id="sessionComboBox" prefWidth="350" promptText="Выберите дату и время"/>
+                    </VBox>
+
+
+                    <VBox spacing="5">
+                        <Label text=" Выберите места:" style="-fx-font-weight: bold;"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="rowField" promptText="Ряд" prefWidth="80"/>
+                            <TextField fx:id="seatField" promptText="Место" prefWidth="80"/>
+                            <Button text=" Добавить место" onAction="#addSeat"
+                                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                            <Button text=" Удалить" onAction="#removeSelectedSeat"
+                                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5;"/>
+                        </HBox>
+                        <ListView fx:id="selectedSeatsList" prefHeight="80"/>
+                    </VBox>
+
+                    <VBox spacing="5">
+                        <Label text=" Схема зала:" style="-fx-font-weight: bold;"/>
+                        <ScrollPane prefHeight="200" style="-fx-background-color: white; -fx-background-radius: 8;">
+                            <GridPane fx:id="seatsGrid" hgap="5" vgap="5" style="-fx-padding: 10;">
+
+                            </GridPane>
+                        </ScrollPane>
+                    </VBox>
+
+
+                    <VBox spacing="5" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-padding: 10;">
+                        <Label text=" Итоговая стоимость:" style="-fx-font-weight: bold;"/>
+                        <Label fx:id="totalPriceLabel" text="0.00 BYN" style="-fx-font-size: 20px; -fx-text-fill: #e67e22; -fx-font-weight: bold;"/>
+                    </VBox>
+
+
+                    <Button text=" Забронировать билет(ы)" onAction="#handleBooking"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-radius: 8; -fx-padding: 10;"/>
+                </VBox>
+            </HBox>
+        </Tab>
+
+
+        <Tab text=" Мои билеты" closable="false">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Мои бронирования" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Separator/>
+
+                <ListView fx:id="bookingsListView" VBox.vgrow="ALWAYS" prefHeight="300"
+                          style="-fx-background-radius: 8; -fx-border-color: #bdc3c7; -fx-border-radius: 8;"/>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Отменить выбранный билет" onAction="#cancelBooking"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                    <Button text=" Обновить" onAction="#loadMyBookings"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 8 15;"/>
+                </HBox>
+
+                <Label fx:id="bookingsStatusLabel" text="Готов" style="-fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </Tab>
+
+
+        <Tab text=" Личные данные" closable="false">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Редактирование профиля" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Separator/>
+
+                <GridPane hgap="15" vgap="10" VBox.vgrow="NEVER">
+
+
+
+                    <Label text="Email:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="editEmailField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="300" promptText="example@mail.com"
+                               style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 8;"/>
+
+                    <Label text="Телефон:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="editPhoneField" GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="300" promptText="+375 XX XXX-XX-XX"
+                               style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 8;"/>
+
+                    <Label text="Новый пароль:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold;"/>
+                    <PasswordField fx:id="editPasswordField" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="300"
+                                   promptText="Оставьте пустым, если не хотите менять"
+                                   style="-fx-background-radius: 5; -fx-border-color: #bdc3c7; -fx-border-radius: 5; -fx-padding: 8;"/>
+                </GridPane>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <Button text="Сохранить изменения" onAction="#updateProfile"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-background-radius: 5; -fx-padding: 10 20;"/>
+                </HBox>
+
+                <Label fx:id="profileStatusLabel" text="Готов" style="-fx-text-fill: #7f8c8d;"/>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+
+</VBox>
